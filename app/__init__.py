@@ -1,0 +1,1 @@
+"""Talking avatar service package."""

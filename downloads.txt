@@ -1,0 +1,16 @@
+https://download.pytorch.org/whl/cu118/torch-2.0.1%2Bcu118-cp310-cp310-win_amd64.whl
+https://download.pytorch.org/whl/cu118/torchvision-0.15.2%2Bcu118-cp310-cp310-win_amd64.whl
+https://download.pytorch.org/whl/cu118/torchaudio-2.0.2%2Bcu118-cp310-cp310-win_amd64.whl
+https://hf-mirror.com/TMElyralab/MuseTalk/resolve/main/musetalkV15/unet.pth
+https://hf-mirror.com/TMElyralab/MuseTalk/resolve/main/musetalkV15/musetalk.json
+https://hf-mirror.com/TMElyralab/MuseTalk/resolve/main/musetalk/pytorch_model.bin
+https://hf-mirror.com/TMElyralab/MuseTalk/resolve/main/musetalk/musetalk.json
+https://hf-mirror.com/stabilityai/sd-vae-ft-mse/resolve/main/config.json
+https://hf-mirror.com/stabilityai/sd-vae-ft-mse/resolve/main/diffusion_pytorch_model.bin
+https://hf-mirror.com/openai/whisper-tiny/resolve/main/config.json
+https://hf-mirror.com/openai/whisper-tiny/resolve/main/pytorch_model.bin
+https://hf-mirror.com/openai/whisper-tiny/resolve/main/preprocessor_config.json
+https://hf-mirror.com/yzd-v/DWPose/resolve/main/dw-ll_ucoco_384.pth
+https://hf-mirror.com/ByteDance/LatentSync/resolve/main/latentsync_syncnet.pt
+https://hf-mirror.com/ManyOtherFunctions/face-parse-bisent/resolve/main/79999_iter.pth
+https://hf-mirror.com/ManyOtherFunctions/face-parse-bisent/resolve/main/resnet18-5c106cde.pth

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>口播视频生成后台</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="layout">
+    <header class="topbar">
+      <div>
+        <h1>口播视频生成后台</h1>
+        <p>选择 MuseTalk 虚拟人物 + 上传音频生成口播视频，支持 API、队列、进度和下载。</p>
+      </div>
+      <button class="ghost" onclick="location.reload()">刷新</button>
+    </header>
+
+    <section class="grid">
+      <form class="panel" id="createForm">
+        <h2>新建任务</h2>
+        <label>
+          标题
+          <input name="title" value="口播视频" required>
+        </label>
+        <label>
+          MuseTalk 虚拟人物
+          <select name="avatar_id" id="avatarSelect" required>
+            {% for avatar in avatars %}
+              <option value="{{ avatar.id }}" data-preview="{{ avatar.preview_url }}" {% if not avatar.ready %}disabled{% endif %}>
+                {{ avatar.name }} / {{ avatar.model_type }} / {{ avatar.duration }}s
+              </option>
+            {% else %}
+              <option value="" disabled selected>未找到可用虚拟人物资产</option>
+            {% endfor %}
+          </select>
+        </label>
+        <video id="avatarPreview" class="avatar-preview" controls muted loop playsinline></video>
+        <label>
+          音频
+          <input name="audio" type="file" accept=".wav,.mp3,.m4a,.aac,.flac,.ogg" required>
+        </label>
+        <div class="row">
+          <label>
+            画幅
+            <select name="aspect_ratio">
+              <option value="9:16">竖屏 9:16</option>
+              <option value="16:9">横屏 16:9</option>
+            </select>
+          </label>
+          <label>
+            清晰度
+            <select name="quality">
+              <option value="720p">720p</option>
+              <option value="1080p">1080p</option>
+            </select>
+          </label>
+        </div>
+        <input type="hidden" name="mode" value="musetalk_hq">
+        <button type="submit">创建生成任务</button>
+        <p class="hint" id="formStatus">请选择内置 MuseTalk 虚拟人物资产，并上传 10 分钟以内的音频。</p>
+      </form>
+
+      <section class="panel">
+        <h2>队列概览</h2>
+        <div class="stats">
+          <div><strong id="queued">{{ queue.queued }}</strong><span>排队</span></div>
+          <div><strong id="running">{{ queue.running }}</strong><span>运行中</span></div>
+          <div><strong id="completed">{{ queue.completed }}</strong><span>完成</span></div>
+          <div><strong id="failed">{{ queue.failed }}</strong><span>失败</span></div>
+        </div>
+        <p class="hint">GPU worker 默认单并发，适合本地测试和后续接 RunningHub/API 生产。</p>
+      </section>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>任务列表</h2>
+        <span class="hint">页面每 3 秒自动刷新状态</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>标题</th>
+              <th>状态</th>
+              <th>进度</th>
+              <th>后端</th>
+              <th>虚拟人物</th>
+              <th>画幅</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="jobsBody">
+          {% for job in jobs %}
+            <tr>
+              <td><a href="/jobs/{{ job.id }}">{{ job.title }}</a></td>
+              <td><span class="badge {{ job.status }}">{{ job.status }}</span></td>
+              <td>
+                <div class="progress"><span style="width: {{ job.progress }}%"></span></div>
+                {{ job.progress }}%
+              </td>
+              <td>{{ job.mode }}</td>
+              <td>{{ job.motion_template }}</td>
+              <td>{{ job.aspect_ratio }} · {{ job.width }}x{{ job.height }}</td>
+              <td>
+                {% if job.status == "completed" %}
+                  <a class="small-btn" href="/api/jobs/{{ job.id }}/download">下载</a>
+                {% else %}
+                  <a class="small-btn" href="/jobs/{{ job.id }}">详情</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>任务详情</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="layout narrow">
+    <header class="topbar">
+      <div>
+        <a href="/" class="back">返回任务列表</a>
+        <h1>任务详情</h1>
+      </div>
+      <button class="ghost" onclick="location.reload()">刷新</button>
+    </header>
+
+    {% if not job %}
+      <section class="panel"><p>任务不存在。</p></section>
+    {% else %}
+      <section class="panel" id="jobDetail" data-job-id="{{ job.id }}">
+        <h2 id="jobTitle">{{ job.title }}</h2>
+        <div class="detail-grid">
+          <div><span>状态</span><strong id="jobStatus" class="badge {{ job.status }}">{{ job.status }}</strong></div>
+          <div><span>进度</span><strong id="jobProgressText">{{ job.progress }}%</strong></div>
+          <div><span>后端</span><strong>{{ job.mode }}</strong></div>
+          <div><span>虚拟人物</span><strong>{{ job.motion_template }}</strong></div>
+          <div><span>画幅</span><strong>{{ job.aspect_ratio }} · {{ job.width }}x{{ job.height }}</strong></div>
+          <div><span>音频时长</span><strong id="jobAudioSeconds">{% if job.audio_seconds is none %}识别中{% else %}{{ "%.1f"|format(job.audio_seconds) }} 秒{% endif %}</strong></div>
+          <div><span>创建时间</span><strong>{{ job.created_at }}</strong></div>
+        </div>
+        <div class="progress large"><span id="jobProgressBar" style="width: {{ job.progress }}%"></span></div>
+        <p id="jobMessage">{{ job.message }}</p>
+        {% if job.error %}
+          <pre class="error" id="jobError">{{ job.error }}</pre>
+        {% else %}
+          <pre class="error hidden" id="jobError"></pre>
+        {% endif %}
+        <div class="actions" id="jobActions">
+          <a class="button-link {% if job.status != "completed" %}hidden{% endif %}" id="downloadLink" href="/api/jobs/{{ job.id }}/download">下载视频</a>
+          {% if job.status == "queued" %}
+            <button data-action="cancel" data-job="{{ job.id }}">取消任务</button>
+          {% endif %}
+          {% if job.status in ["completed", "failed", "cancelled"] %}
+            <button data-action="retry" data-job="{{ job.id }}">重新生成</button>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>日志</h2>
+        <ul class="events" id="jobEvents">
+          {% for event in events %}
+            <li><span>{{ event.created_at }}</span><strong>{{ event.level }}</strong>{{ event.message }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

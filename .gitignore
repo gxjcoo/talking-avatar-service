@@ -1,0 +1,55 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- 运行时数据（不入库）----
+data/
+data/*.db
+data/uploads/
+data/outputs/
+data/tmp/
+*.db
+*.db-journal
+
+# ---- 外部模型与参考仓库（体积过大，按 README 自行下载）----
+external/
+_reference/
+test_assets/
+models/
+wheelhouse/
+
+# ---- 生成产物 ----
+*.mp4
+*.wav
+*.mp3
+*.png
+*.jpg
+*.webp
+!app/static/**/*.png
+!docs/**/*.png
+
+# ---- 密钥与本地环境 ----
+.env
+.env.local
+*.pem
+*.key
+cookies.json
+*.cookies.json
+secrets.json
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
